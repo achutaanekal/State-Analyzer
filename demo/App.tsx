@@ -56,20 +56,43 @@ export default function App() {
   };
 
   return (
-    <div style={{ paddingRight: 436 }}>
-      <Navbar cartItemCount={cartItems.length} />
-      <main>
-        <button type="button" onClick={handleSimulateExternalEvent}>
-          Simulate External Event
-        </button>
-        <ProductList products={products} onAddToCart={handleAddToCart} />
-        <Cart
-          items={cartItems}
-          onRemoveItem={handleRemoveFromCart}
-          onUpdateQuantity={handleUpdateQuantity}
-        />
-      </main>
-      <StateVisualizerPanel />
+    <div className="demo-shell">
+      <div className="demo-layout">
+        <div className="demo-workbench">
+          <Navbar cartItemCount={cartItems.length} />
+          <main className="demo-main">
+            <section className="surface-card hero-card">
+              <p className="eyebrow">Reactive debugging playground</p>
+              <h2>See how state changes turn into renders you can actually follow.</h2>
+              <p className="hero-copy">
+                Interact with the cart on the left, then inspect the event stream,
+                graph, replay slider, and causal chains in the visualizer.
+              </p>
+              <div className="hero-actions">
+                <button
+                  type="button"
+                  className="primary-button"
+                  onClick={handleSimulateExternalEvent}
+                >
+                  Simulate External Event
+                </button>
+                <p className="hero-note">
+                  This fires a state event directly through the core API.
+                </p>
+              </div>
+            </section>
+            <div className="demo-columns">
+              <ProductList products={products} onAddToCart={handleAddToCart} />
+              <Cart
+                items={cartItems}
+                onRemoveItem={handleRemoveFromCart}
+                onUpdateQuantity={handleUpdateQuantity}
+              />
+            </div>
+          </main>
+        </div>
+        <StateVisualizerPanel />
+      </div>
     </div>
   );
 }

@@ -5,6 +5,11 @@ export function getEventDisplayName(event: VisualizerEvent) {
   return event.name;
 }
 
+export function formatEventTypeLabel(type: string) {
+  const humanizedType = type.replace(/_/g, " ");
+  return humanizedType.charAt(0).toUpperCase() + humanizedType.slice(1);
+}
+
 export function formatLoggedValue(value: unknown) {
   const formatted = JSON.stringify(value);
   return formatted ?? String(value);

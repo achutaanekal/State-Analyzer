@@ -20,19 +20,37 @@ export default function Cart({
   );
 
   return (
-    <section>
-      <h2>Cart</h2>
+    <section className="surface-card demo-panel">
+      <div className="section-head">
+        <div>
+          <p className="section-kicker">Result</p>
+          <h2>Cart state</h2>
+        </div>
+        <p className="section-caption">
+          Quantity changes and removals cause tracked updates and downstream renders.
+        </p>
+      </div>
       {items.length === 0 ? (
-        <p>Your cart is empty.</p>
+        <div className="cart-empty">
+          <p>Your cart is empty.</p>
+          <p className="muted-copy">Add a product to generate new state events.</p>
+        </div>
       ) : (
-        <ul>
+        <ul className="cart-list">
           {items.map((item) => (
-            <li key={item.id}>
-              <div>{item.name}</div>
-              <div>${item.price}</div>
-              <label>
-                Quantity
+            <li key={item.id} className="cart-item">
+              <div className="cart-item-top">
+                <div>
+                  <h3 className="product-name">{item.name}</h3>
+                  <p className="muted-copy">Unit price ${item.price}</p>
+                </div>
+                <div className="price-tag">${item.price * item.quantity}</div>
+              </div>
+              <div className="quantity-control">
+                <label htmlFor={`quantity-${item.id}`}>Quantity</label>
                 <input
+                  id={`quantity-${item.id}`}
+                  className="quantity-input"
                   type="number"
                   min="0"
                   value={item.quantity}
@@ -40,15 +58,22 @@ export default function Cart({
                     onUpdateQuantity(item.id, Number(event.target.value))
                   }
                 />
-              </label>
-              <button type="button" onClick={() => onRemoveItem(item.id)}>
+              </div>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => onRemoveItem(item.id)}
+              >
                 Remove
               </button>
             </li>
           ))}
         </ul>
       )}
-      <p>Total: ${total}</p>
+      <div className="cart-summary">
+        <span>Total</span>
+        <strong>${total}</strong>
+      </div>
     </section>
   );
 }

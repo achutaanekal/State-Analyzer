@@ -70,6 +70,11 @@ export default function StateGraph({
           id: edgeId,
           source: sourceEvent.name,
           target: event.name,
+          animated: true,
+          style: {
+            stroke: "#6d7f6f",
+            strokeWidth: 1.5,
+          },
         });
       }
     }
@@ -123,34 +128,37 @@ export default function StateGraph({
         const isAnimating =
           node.id === animatedStateNodeId || node.id === animatedComponentNodeId;
         const background = isInspectedComponent
-          ? "#ede9fe"
+          ? "#f6dcc8"
           : isSelected
-            ? "#ffe8a3"
+            ? "#f6d691"
             : isAffected
-              ? "#dbeafe"
+              ? "#d8ebe1"
               : isCurrentState
-                ? "#fff3cd"
+                ? "#f7e4b2"
                 : isCurrentComponent
-                  ? "#d1e7dd"
-                  : "#f7f7f7";
+                  ? "#dcebe2"
+                  : "#fcf8f2";
 
         return {
           ...node,
           style: {
             border: isInspectedComponent
-              ? "2px solid #7c3aed"
+              ? "2px solid #c8734f"
               : isSelected
-                ? "2px solid #d97706"
-                : "1px solid #999",
-            borderRadius: 8,
-            padding: 8,
+                ? "2px solid #be8b2d"
+                : "1px solid rgba(73, 86, 74, 0.2)",
+            borderRadius: 18,
+            padding: 10,
             background,
             boxShadow: isAnimating
-              ? "0 0 0 4px rgba(13, 110, 253, 0.2)"
+              ? "0 0 0 6px rgba(50, 97, 93, 0.14)"
               : isAffected
-                ? "0 0 0 2px rgba(59, 130, 246, 0.2)"
-                : "none",
-            transition: "background-color 0.2s ease, box-shadow 0.2s ease",
+                ? "0 14px 30px rgba(61, 95, 87, 0.12)"
+                : "0 10px 24px rgba(32, 35, 33, 0.08)",
+            color: "#243028",
+            transition:
+              "background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
+            transform: isAnimating ? "translateY(-2px)" : "translateY(0)",
           },
         };
       }),
@@ -168,9 +176,11 @@ export default function StateGraph({
 
   return (
     <ReactFlow
+      className="state-graph"
       nodes={nodes}
       edges={graphEdges}
       fitView
+      fitViewOptions={{ padding: 0.18 }}
       nodesDraggable={false}
       nodesConnectable={false}
       elementsSelectable={false}
@@ -187,7 +197,7 @@ export default function StateGraph({
         }
       }}
     >
-      <Background />
+      <Background color="#d8ddd7" gap={18} size={1.2} />
     </ReactFlow>
   );
 }

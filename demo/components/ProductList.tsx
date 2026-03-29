@@ -13,14 +13,31 @@ export default function ProductList({
   useRenderTracker("ProductList");
 
   return (
-    <section>
-      <h2>Products</h2>
-      <ul>
+    <section className="surface-card demo-panel">
+      <div className="section-head">
+        <div>
+          <p className="section-kicker">Inputs</p>
+          <h2>Product catalog</h2>
+        </div>
+        <p className="section-caption">
+          Each action below produces a state change that the visualizer can trace.
+        </p>
+      </div>
+      <ul className="product-grid">
         {products.map((product) => (
-          <li key={product.id}>
-            <div>{product.name}</div>
-            <div>${product.price}</div>
-            <button type="button" onClick={() => onAddToCart(product)}>
+          <li key={product.id} className="product-card">
+            <div className="product-meta">
+              <div>
+                <h3 className="product-name">{product.name}</h3>
+                <p className="product-caption">Creates a cart mutation event.</p>
+              </div>
+              <div className="price-tag">${product.price}</div>
+            </div>
+            <button
+              type="button"
+              className="action-button"
+              onClick={() => onAddToCart(product)}
+            >
               Add to cart
             </button>
           </li>
